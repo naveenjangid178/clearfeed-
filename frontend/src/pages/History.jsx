@@ -84,7 +84,7 @@ export default function History() {
                             onClick={() => { setFilter(f); setPage(1) }}
                             className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                                 filter === f
-                                    ? "bg-violet-600 text-white"
+                                    ? "bg-orange-600 text-white"
                                     : "bg-gray-800 text-gray-400 hover:text-white"
                             }`}
                         >
@@ -95,7 +95,7 @@ export default function History() {
                         onClick={() => setSort(sort === "oldest" ? "" : "oldest")}
                         className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ml-auto ${
                             sort === "oldest"
-                                ? "bg-violet-600 text-white"
+                                ? "bg-orange-600 text-white"
                                 : "bg-gray-800 text-gray-400 hover:text-white"
                         }`}
                     >

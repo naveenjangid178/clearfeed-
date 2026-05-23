@@ -37,11 +37,11 @@ export default function Register() {
 
                 {/* Logo */}
                 <div className="text-center mb-8">
-                    <div className="w-12 h-12 bg-violet-600 rounded-xl flex items-center justify-center mx-auto mb-4">
-                        <span className="text-white font-bold text-xl">V</span>
+                    <div className="flex items-center justify-center mx-auto mb-4">
+                        <Logo width={225} />
                     </div>
                     <h1 className="text-2xl font-bold text-white">Create your account</h1>
-                    <p className="text-gray-400 mt-1 text-sm">Start detecting fake news with Veritas</p>
+                    <p className="text-gray-400 mt-1 text-sm">Start detecting fake news with ClearFeed</p>
                 </div>
 
                 {/* Card */}

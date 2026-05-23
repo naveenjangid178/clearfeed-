@@ -64,7 +64,7 @@ export default function Profile() {
 
                 {/* Avatar */}
                 <div className="flex items-center gap-4 mb-8 bg-gray-900 border border-gray-800 rounded-xl p-5">
-                    <div className="w-16 h-16 bg-violet-700 rounded-full flex items-center justify-center text-white text-2xl font-bold">
+                    <div className="w-16 h-16 bg-orange-700 rounded-full flex items-center justify-center text-white text-2xl font-bold">
                         {user?.name?.charAt(0).toUpperCase()}
                     </div>
                     <div>
@@ -109,7 +109,7 @@ export default function Profile() {
                         <button
                             type="submit"
                             disabled={nameLoading}
-                            className="self-start px-5 py-2 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors"
+                            className="self-start px-5 py-2 bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors"
                         >
                             {nameLoading ? "Saving..." : "Save Changes"}
                         </button>
@@ -154,7 +154,7 @@ export default function Profile() {
                         <button
                             type="submit"
                             disabled={passLoading}
-                            className="self-start px-5 py-2 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors"
+                            className="self-start px-5 py-2 bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors"
                         >
                             {passLoading ? "Changing..." : "Change Password"}
                         </button>
@@ -164,7 +164,7 @@ export default function Profile() {
                 {/* Danger Zone */}
                 <div className="bg-gray-900 border border-red-900 rounded-xl p-6">
                     <h2 className="text-red-400 font-semibold mb-2">Danger Zone</h2>
-                    <p className="text-gray-500 text-sm mb-4">Sign out of your Veritas account</p>
+                    <p className="text-gray-500 text-sm mb-4">Sign out of your ClearFeed account</p>
                     <button
                         onClick={handleLogout}
                         className="px-5 py-2 bg-red-900/40 hover:bg-red-900/70 text-red-400 text-sm font-semibold border border-red-800 rounded-lg transition-colors"

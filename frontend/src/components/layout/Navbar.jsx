@@ -1,17 +1,18 @@
 import { useState } from "react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
 import { useAuth } from "../../context/AuthContext"
+import Logo from "../ui/Logo"
 
 const navLinks = [
-    { path: "/",          label: "Analyzer"  },
-    { path: "/history",   label: "History"   },
+    { path: "/", label: "Analyzer" },
+    { path: "/history", label: "History" },
     { path: "/analytics", label: "Analytics" },
 ]
 
 export default function Navbar() {
-    const { user, logout }    = useAuth()
-    const location            = useLocation()
-    const navigate            = useNavigate()
+    const { user, logout } = useAuth()
+    const location = useLocation()
+    const navigate = useNavigate()
     const [menuOpen, setMenuOpen] = useState(false)
 
     const handleLogout = async () => {
@@ -25,10 +26,9 @@ export default function Navbar() {
 
                 {/* Logo */}
                 <Link to="/" className="flex items-center gap-2">
-                    <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center">
-                        <span className="text-white font-bold text-sm">V</span>
+                    <div className="flex items-center justify-center mx-auto mb-4">
+                        <Logo width={150} />
                     </div>
-                    <span className="text-white font-bold text-lg tracking-tight">Veritas</span>
                 </Link>
 
                 {/* Desktop Nav */}
@@ -37,11 +37,10 @@ export default function Navbar() {
                         <Link
                             key={link.path}
                             to={link.path}
-                            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                                location.pathname === link.path
-                                    ? "bg-violet-600 text-white"
-                                    : "text-gray-400 hover:text-white hover:bg-gray-800"
-                            }`}
+                            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${location.pathname === link.path
+                                    ? "bg-orange-600 text-white"
+                                    : "text-gray-400 hover:text-orange-600 hover:bg-orange-100"
+                                }`}
                         >
                             {link.label}
                         </Link>
@@ -52,9 +51,9 @@ export default function Navbar() {
                 <div className="hidden md:flex items-center gap-3">
                     <Link
                         to="/profile"
-                        className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
+                        className="flex items-center gap-2 text-gray-400 hover:text-orange-100 transition-colors"
                     >
-                        <div className="w-8 h-8 bg-violet-700 rounded-full flex items-center justify-center">
+                        <div className="w-8 h-8 bg-orange-700 rounded-full flex items-center justify-center">
                             <span className="text-white text-xs font-bold">
                                 {user?.name?.charAt(0).toUpperCase()}
                             </span>
@@ -91,11 +90,10 @@ export default function Navbar() {
                             key={link.path}
                             to={link.path}
                             onClick={() => setMenuOpen(false)}
-                            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                                location.pathname === link.path
+                            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${location.pathname === link.path
                                     ? "bg-violet-600 text-white"
                                     : "text-gray-400 hover:text-white hover:bg-gray-800"
-                            }`}
+                                }`}
                         >
                             {link.label}
                         </Link>

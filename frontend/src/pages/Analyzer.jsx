@@ -82,7 +82,7 @@ export default function Analyzer() {
                 {/* Header */}
                 <div className="text-center mb-10">
                     <h1 className="text-3xl font-bold text-white mb-2">
-                        Is this news <span className="text-violet-400">real?</span>
+                        Is this news <span className="text-orange-500">real?</span>
                     </h1>
                     <p className="text-gray-400">Paste an article or a URL and let our AI decide.</p>
                 </div>
@@ -98,7 +98,7 @@ export default function Analyzer() {
                                 onClick={() => { setActiveTab(tab); setError("") }}
                                 className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                                     activeTab === tab
-                                        ? "bg-violet-600 text-white"
+                                        ? "bg-orange-600 text-white"
                                         : "text-gray-400 hover:text-white bg-gray-800"
                                 }`}
                             >
@@ -135,7 +135,7 @@ export default function Analyzer() {
                         <button
                             onClick={handleAnalyze}
                             disabled={loading}
-                            className="flex-1 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-xl transition-colors"
+                            className="flex-1 bg-orange-600 hover:bg-orange-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-2.5 rounded-xl transition-colors"
                         >
                             {loading ? (
                                 <span className="flex items-center justify-center gap-2">
