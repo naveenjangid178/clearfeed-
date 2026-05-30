@@ -9,8 +9,11 @@ from src.predict import predict
 
 try:
     from src.scraper import scrape_url
-except ImportError:
-    scrape_url = None
+    print("scrape_url imported successfully")
+except Exception as e:
+    print("Failed to import scrape_url:")
+    print(repr(e))
+    raise
 
 router = APIRouter()
 

@@ -25,11 +25,9 @@ export default function Navbar() {
             <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
 
                 {/* Logo */}
-                <Link to="/" className="flex items-center gap-2">
-                    <div className="flex items-center justify-center mx-auto mb-4">
-                        <Logo width={150} />
-                    </div>
-                </Link>
+                <div className="flex items-center gap-2">
+                    <Logo width={150} />
+                </div>
 
                 {/* Desktop Nav */}
                 <div className="hidden md:flex items-center gap-1">
@@ -38,8 +36,8 @@ export default function Navbar() {
                             key={link.path}
                             to={link.path}
                             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${location.pathname === link.path
-                                    ? "bg-orange-600 text-white"
-                                    : "text-gray-400 hover:text-orange-600 hover:bg-orange-100"
+                                ? "bg-orange-600 text-white"
+                                : "text-gray-400 hover:text-orange-600 hover:bg-orange-100"
                                 }`}
                         >
                             {link.label}
@@ -91,8 +89,8 @@ export default function Navbar() {
                             to={link.path}
                             onClick={() => setMenuOpen(false)}
                             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${location.pathname === link.path
-                                    ? "bg-violet-600 text-white"
-                                    : "text-gray-400 hover:text-white hover:bg-gray-800"
+                                ? "bg-violet-600 text-white"
+                                : "text-gray-400 hover:text-white hover:bg-gray-800"
                                 }`}
                         >
                             {link.label}

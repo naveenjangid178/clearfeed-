@@ -1,20 +1,27 @@
 from newspaper import Article
+import requests
 
 
 def scrape_url(url: str) -> str:
     try:
+        headers = {
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/125.0.0.0 Safari/537.36"
+            )
+        }
+
+        response = requests.get(url, headers=headers, timeout=15)
+        response.raise_for_status()
+
         article = Article(url)
-        article.download()
+        article.set_html(response.text)
         article.parse()
-        text = article.title + ' ' + article.text
+
+        text = f"{article.title} {article.text}"
         return text.strip()
+
     except Exception as e:
         print(f"Scraping failed for {url}: {e}")
         return ""
-
-
-if __name__ == '__main__':
-    url = "https://www.reuters.com/world/us/fed-holds-rates-steady-projects-three-cuts-2024-2023-12-13/"
-    text = scrape_url(url)
-    print("Extracted text preview:")
-    print(text[:500])
